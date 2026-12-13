@@ -1,0 +1,2064 @@
+
+    /*Jennifer Firenz 2026,12,10 file = style.css*/
+:root {
+    /* Shared palette */
+    --color-navy: #142b3a;
+    --color-teal: #147d78;
+    --color-mint: #65d6c1;
+    --color-light: #9debdc;
+    --color-white: #fff;
+    --color-background: var(--color-light);
+    --color-text: var(--color-navy);
+    --color-primary: var(--color-teal);
+    --font-primary: "Inter", Arial, sans-serif;
+    --max-width: 1200px;
+    --border-radius: 12px;
+    --page-gutter: clamp(0.5rem, 2vw, 1.5rem);
+    --content-padding: clamp(1rem, 4vw, 2.5rem);
+    -webkit-margin-start: 20px;
+}
+
+/* cohesive styles */
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px;
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-primary);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 10;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* page frame, header and footer */
+
+.site-frame {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 6 * var(--page-gutter));
+    max-width: var(--max-width);
+    min-height: calc(100vh - 2 * var(--page-gutter));
+    margin-right:45px;
+    margin-left: 45px;
+    border: 4px solid var(--color-navy);
+    border-radius: var(--border-radius);
+    background-color: var(--color-white);
+}
+
+.site-header,
+.site-footer {
+    padding: 1rem var(--content-padding);
+    background-color: var(--color-navy);
+    color: var(--color-white);
+}
+
+.site-header {
+    border-radius: calc(var(--border-radius) - 2px)
+                   calc(var(--border-radius) - 2px) 0 0;
+}
+
+.site-brand {
+    display: inline-block;
+    color: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-content {
+    flex: 1;
+    min-width: 0;
+    padding: var(--content-padding);
+}
+
+.site-footer {
+    border-radius: 0 0 calc(var(--border-radius) - 4px)
+                       calc(var(--border-radius) - 4px);
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 10px;
+}
+.site-footer a {
+    color: var(--color-mint);
+}
+.site-header :focus-visible,
+.site-footer :focus-visible {
+    outline-color: var(--color-mint);
+}
+
+/* Horizontal Navigation */
+
+#mainNav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 5rem 0 0;
+    padding: 5px;
+    list-style: none;
+}
+
+#mainNav a {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    border-radius: 2px;
+    color: var(--color-white);
+    text-decoration: none;
+}
+
+#mainNav a:hover {
+    background-color: var(--color-mint);
+    color: var(--color-navy);
+    font-weight: 700;
+}
+
+#subNav ul {
+    list-style-image: url("Graphics/JF_LatteBullet.png");
+}
+
+/* Homepage Hero */
+
+.portfolio-hero {
+    max-width: 70rem;
+    margin-inline: auto;
+    padding-block: clamp(1rem, 4vw, 3rem);
+    text-align: center;
+}
+
+.portfolio-hero h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    line-height: 1.1;
+}
+
+.portfolio-highlights {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.portfolio-highlights li {
+    display: grid;
+    align-content: center;
+    gap: 0.35rem;
+    padding: 1rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    background-color: var(--color-background);
+    overflow-wrap: anywhere;
+}
+
+.portfolio-highlights strong {
+    font-size: clamp(1.4rem, 3vw, 2.25rem);
+    line-height: 1.15;
+}
+
+.portfolio-hero h2 {
+    margin: 0;
+}
+
+.portfolio-tagline {
+    margin: 0.5rem 0 0;
+    font-style: italic;
+}
+
+@media (max-width: 48rem) {
+    .portfolio-highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 24rem) {
+    .portfolio-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Professional Résumé */
+.resume {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    border: 1px solid var(--color-background);
+    border-radius: var(--border-radius);
+    background-color: var(--color-white);
+    box-shadow: 0 4px 15px rgb(20 43 58 / 8%);
+}
+
+.resume-heading {
+    padding-bottom: 1.5rem;
+    border-bottom: 3px solid var(--color-primary);
+}
+
+.resume-heading h1,
+.resume-heading h2 {
+    margin: 0 0 0.625rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+}
+
+.resume-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.resume-contact {
+    font-style: normal;
+    overflow-wrap: anywhere;
+}
+
+.resume-contact p {
+    margin: 0.3125rem 0;
+}
+
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9375rem;
+    margin-top: 1.5rem;
+}
+
+.resume-button {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid var(--color-navy);
+    border-radius: 0.375rem;
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.resume-button:hover {
+    background-color: var(--color-mint);
+    color: var(--color-navy);
+}
+
+.resume-section {
+    margin-top: 1.875rem;
+}
+
+.resume-section h2 {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-primary);
+    font-size: 1.4rem;
+}
+
+.resume-section h3 {
+    margin: 0.9375rem 0 0.3125rem;
+    font-size: 1.15rem;
+}
+
+.resume-entry {
+    margin-bottom: 1.5rem;
+}
+
+.entry-subtitle {
+    margin-top: 0;
+    font-style: italic;
+}
+
+.resume-section ul {
+    padding-inline-start: 1.5rem;
+}
+.resume-section li {
+    margin-bottom: 0.375rem;
+}
+.resume-skills {
+    line-height: 1.8;
+}
+
+@media (max-width: 37.5rem) {
+    .resume-actions {
+        flex-direction: column;
+    }
+    .resume-button {
+        text-align: center;
+    }
+}
+
+/* Print layout */
+
+@page {
+    size: letter;
+    margin: 0.65in;
+}
+
+@media print {
+    .skip-link,
+    .site-header,
+    .site-footer,
+    .resume-actions,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background-color: #fff;
+        color: #000;
+        font: 10.5pt / 1.4 Arial, sans-serif;
+    }
+    .site-frame,
+    .site-content,
+    .resume {
+        display: block;
+        width: auto;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .resume a {
+        color: inherit;
+        text-decoration: none;
+    }
+    .resume-heading {
+        padding-bottom: 12pt;
+        border-bottom: 1pt solid #000;
+    }
+    .resume-heading h1,
+    .resume-heading h2 {
+        font-size: 22pt;
+    }
+    .resume-title {
+        font-size: 11pt;
+    }
+    .resume-section {
+        margin-top: 12pt;
+    }
+    .resume-section h2 {
+        border-bottom: 1pt solid #000;
+        font-size: 12pt;
+        break-after: avoid;
+    }
+    .resume-section h3 {
+        font-size: 11pt;
+        break-after: avoid;
+    }
+    .resume-entry {
+        margin-bottom: 9pt;
+        break-inside: avoid;
+    }
+    .resume p {
+        margin-block: 3pt 4pt;
+    }
+    .resume li {
+        margin-bottom: 2pt;
+    }
+    .resume ul {
+        list-style: disc;
+    }
+}
+
+/*journey page */
+
+.journey-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+
+/* Journey introduction */
+
+.journey-intro {
+    text-align: center;
+    margin-bottom: 45px;
+}
+.journey-intro h2 {
+    color: #074141;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+.journey-tagline {
+    color: #074141;
+    font-size: 1.2rem;
+    font-style: italic;
+}
+/* Vertical timeline */
+
+.career-timeline {
+    position: relative;
+    border-left: 3px solid #168c8c;
+    margin: 30px 0 30px 20px;
+    padding-left: 40px;
+}
+
+/* Individual career cards */
+
+.journey-stage {
+    position: relative;
+    background-color: #FFFFFF;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(7, 65, 65, 0.10);
+    transition: transform 0.2s ease;
+}
+.journey-stage:hover {
+    transform: translateY(-3px);
+}
+
+/*coffee bean timeline marker */
+
+.journey-stage::before {
+    content: "";
+    position: absolute;
+    top: 25px;
+    left: -57px;
+    width: 30px;
+    height: 30px;
+    background-color: #B8E4E4;
+    background-image: url("Graphics/jfBeanBullet.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border-radius: 50%;
+}
+/* Career headings */
+
+.journey-stage h3 {
+    color: #074141;
+    font-size: 1.5rem;
+    margin: 0 0 8px;
+}
+.journey-stage h4 {
+    color: #147D78;
+    font-size: 1.1rem;
+    margin: 0 0 15px;
+}
+.journey-stage p {
+    line-height: 1.7;
+}
+.journey-date {
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+
+/* Transferable skills */
+
+.journey-skills {
+    border-top: 1px solid #B8E4E4;
+    padding-top: 12px;
+    color: #074141;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+/* Closing statement */
+
+.journey-closing {
+    background-color: #074141;
+    text-align: center;
+    padding: 35px;
+    margin-top: 45px;
+    border-radius: 12px;
+}
+.journey-closing h2 {
+    color: #FFFFFF;
+}
+.journey-closing p {
+    color: #B8E4E4;
+    font-style: italic;
+}
+
+
+/* Journey navigation buttons */
+
+.journey-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.journey-links a {
+    display: inline-block;
+    background-color: #B8E4E4;
+    color: #074141;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.journey-links a:hover {
+    background-color: #65D6C1;
+}
+.journey-intro img {
+    float: right;
+    width: 200px;
+    height: auto;
+    margin: 0 0 20px 30px;
+    border-radius: 15px;
+    border: 3px solid #074141;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
+}
+.journey-intro {
+    display: flow-root;
+}
+@media screen and (max-width: 768px) {
+
+    .journey-intro img {
+        float: none;
+        display: block;
+        width: 150px;
+        max-width: 100%;
+        margin: 0 auto 20px;
+    }
+    .journey-intro {
+        text-align: center;
+    }
+}
+
+/* CONTACT PAGE */
+
+/* COMPACT CONTACT PAGE HEADER */
+
+.contact-page .site-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: #9ee8e8;
+    padding: 1px 2%;
+    gap: 15px;
+    box-sizing: border-box;
+}
+
+/* Group logo, title and tagline */
+
+.contact-page .site-brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Firenz Digital title */
+
+.contact-page .site-brand h1 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-family: "Dancing Script", cursive;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #074141;
+    margin: 0;
+    padding: 0;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+
+/* Coffee logo */
+
+.contact-page .site-brand h1 img {
+    width: 45px;
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+/* Professional tagline */
+
+.contact-page .brand-tagline {
+    color: #074141;
+    font-size: 0.9rem;
+    font-style: italic;
+    font-weight: normal;
+    border-left: 2px solid #074141;
+    padding: 5px 0 5px 20px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Navigation container */
+
+.contact-page #mainNav {
+    background-color: transparent;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+}
+
+/* Horizontal navigation */
+
+.contact-page #mainNav ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 5px;
+}
+
+/* Remove navigation bullets */
+
+.contact-page #mainNav li {
+    list-style: none;
+    background-image: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+.contact-page #mainNav li::before {
+    content: none;
+}
+
+/* Navigation links */
+
+.contact-page #mainNav a {
+    display: block;
+    color: #074141;
+    background-color: transparent;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 10px;
+}
+
+/* Navigation hover */
+
+.contact-page #mainNav a:hover {
+    background-color: #1dc0c0;
+}
+
+/* Current page */
+
+.contact-page #mainNav a.current {
+    background-color: #074141;
+    color: var(--color-mint);
+}
+
+/* Contact hero section */
+
+.contact-hero {
+    background-image: linear-gradient( rgba(184, 228, 228, 0.10), rgba(184, 228, 228, 0.10)), url("Graphics/BkGrndWorkPic.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 30px;
+    align-items: center;
+    min-height: 65vh;
+    padding: 25px 3% 40px;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Contact introduction */
+
+.contact-intro {
+    grid-column: 2;
+    color: #074141;
+    text-align: left;
+    padding: 20px 0;
+}
+
+.contact-intro h2 {
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 700;
+    margin: 0 0 30px;
+    color: #074141;
+}
+/* Telephone icon hover animation */
+
+.contact-details a:hover .fa-phone,
+.contact-details a:hover .fa-phone-volume {
+    animation: phone-ring 0.5s ease;
+}
+
+@keyframes phone-ring { 0%, 100% { transform: rotate(0deg);}
+    25% { transform: rotate(-15deg); }
+    50% { transform: rotate(15deg); }
+    75% { transform: rotate(-10deg); }
+}
+
+/* Accessibility - reduced motion */
+
+@media (prefers-reduced-motion: reduce) { .contact-details a:hover .fa-phone, .contact-details a:hover .fa-phone-volume { animation: none; }
+}
+
+/* Decorative heading underline */
+
+.contact-intro h2::after {
+    content: "";
+    display: block;
+    width: 80%;
+    height: 10px;
+    margin: 5px auto 0;
+    border-top: 5px solid #074141;
+    border-radius: 50%;
+}
+.contact-intro p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Contact links */
+
+.contact-details {
+    font-style: normal;
+    margin-top: 30px;
+}
+.contact-details p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+.contact-details span {
+    font-size: 1.5rem;
+    color: #074141;
+}
+.contact-details a {
+    color: #074141;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+.contact-details a:hover {
+    color: #147D78;
+}
+
+/* Contact form card */
+
+.contact-card {
+    grid-column: 3;
+    background-color: rgba(214, 241, 245, 0.92);
+    backdrop-filter: blur(6px);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 45px rgba(0, 0, 0, 0.15);
+    color: #074141;
+    min-width: 0;
+}
+.contact-card h2 {
+    font-size: 2rem;
+    margin: 0 0 25px;
+}
+
+/* Contact form layout */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: .5px;
+}
+.contact-form label {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 10px;
+}
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #92B2B2;
+    border-radius: 8px;
+    background-color: mintcream;
+    color: #074141;
+    font: inherit;
+}
+.contact-form textarea {
+    resize: vertical;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid #168C8C;
+    outline-offset: 2px;
+}
+
+/* Form submit button */
+
+.contact-button {
+    align-self: center;
+    background-color: #074141;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 30px;
+    margin-top: 10px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.contact-button:hover {
+    background-color: #168C8C;
+}
+
+.contact-button:focus-visible {
+    outline: 3px solid #168C8C;
+    outline-offset: 4px;
+}
+
+/* Form status and instructions */
+
+.form-note {
+    font-size: 0.8rem;
+    text-align: center;
+}
+#formStatus {
+    color: #074141;
+    font-weight: bold;
+    text-align: center;
+}
+.contact-footer {
+    position: relative;
+    background-color: #074141;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+.footer-wave {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    display: block;
+    pointer-events: none;
+}
+.footer-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+.footer-content img {
+    width: 80px;
+    height: auto;
+}
+.footer-content p {
+    font-style: italic;
+    font-size: 1.3rem;
+}
+
+/* Mobile response layout */
+
+@media screen and (max-width: 600px) {
+
+    .journey-page {
+        padding: 15px;
+    }
+    .career-timeline {
+        margin-left: 15px;
+        padding-left: 25px;
+    }
+    .journey-stage {
+        padding: 18px;
+    }
+    .journey-stage::before {
+        left: -39px;
+        width: 24px;
+        height: 24px;
+    }
+    .journey-intro h2 {
+        font-size: 2rem;
+    }
+    .journey-stage h3 {
+        font-size: 1.25rem;
+    }
+    .journey-links {
+        flex-direction: column;
+    }
+}
+
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .journey-stage {
+        transition: none;
+    }
+    .journey-stage:hover {
+        transform: none;
+    }
+}
+
+/* RESPONSIVE NAVIGATION*/
+/* Desktop navigation */
+
+.menu-toggle {
+    display: none;
+}
+
+#mainNav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media screen and (max-width: 768px) {
+
+    /* Display mobile menu button when JS is available */
+
+    #mainNav.js-enabled .menu-toggle {
+        display: block;
+        width: 100%;
+        padding: 12px 20px;
+        background-color: #074141;
+        color: #FFFFFF;
+        border: none;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    /* Arrange navigation vertically */
+
+    #mainNav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Hide navigation until menu is opened */
+
+    #mainNav.js-enabled ul {
+        display: none;
+    }
+
+    /* Display navigation when activated */
+
+    #mainNav.js-enabled ul.open {
+        display: flex;
+    }
+
+    /* Navigation link styling */
+
+    #mainNav li {
+        width: 100%;
+    }
+
+    #mainNav a {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+
+    #mainNav a:hover {
+        background-color: #147D78;
+        color: #FFFFFF;
+    }
+
+    /* Responsive header */
+
+    header h1 {
+        flex-direction: column;
+        text-align: center;
+        font-size: 1.5rem;
+    }
+
+    header h1 img {
+        width: 110px;
+        height: auto;
+    }
+
+    /* Responsive career highlights */
+
+    .career-highlights {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Responsive content spacing */
+
+    main {
+        padding: 15px;
+    }
+
+    /* Responsive images */
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Responsive resume */
+
+    .resume {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    /* Responsive journey page */
+    .journey-page {
+        padding: 15px;
+    }
+ }
+/* Journey Page - Floating Portrait */
+
+.journey-intro img {
+    float: right;
+    width: 200px;
+    height: auto;
+    margin: 0 0 20px 30px;
+    border-radius: 15px;
+}
+
+/* Clear the floated image */
+
+.journey-intro::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+@media screen and (max-width: 768px) {
+
+    .journey-intro img {
+        float: none;
+        display: block;
+        margin: 0 auto 20px;
+    }
+}
+
+/* Keyboard accessibility */
+
+.menu-toggle:focus-visible {
+    outline: 3px solid #65D6C1;
+    outline-offset: -4px;
+}
+/* Tablet responsive layout */
+
+@media screen and (max-width: 1100px) {
+
+    .contact-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .contact-intro {
+        grid-column: 1;
+        background-color: rgba(184, 228, 228, 0.88);
+        padding: 25px;
+        border-radius: 15px;
+    }
+
+    .contact-card {
+        grid-column: 2;
+    }
+}
+.contact-details a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #074141;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.contact-details i {
+    font-size: 2.5rem;
+    width: 45px;
+    text-align: center;
+    transition: transform 0.3s ease,
+                color 0.3s ease;
+}
+
+.contact-details a:hover i,
+.contact-details a:focus-visible i {
+    transform: scale(1.2) rotate(-8deg);
+    color: #168C8C;
+}
+
+.contact-details a:hover {
+    text-decoration: underline;
+}
+
+
+/* Mobile responsive layout */
+
+@media screen and (max-width: 768px) {
+    .contact-hero {
+        grid-template-columns: 1fr;
+        padding: 25px 15px 70px;
+        background-position: left center;
+        gap: 25px;
+    }
+    .contact-intro,
+    .contact-card {
+        grid-column: 1;
+    }
+    .contact-intro {
+        text-align: center;
+    }
+    .contact-intro h2 {
+        font-size: 3rem;
+    }
+    .contact-card {
+        padding: 20px;
+    }
+    .contact-button {
+        width: 100%;
+    }
+    .footer-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .footer-content p {
+       font-size: 1rem;
+    }
+    .footer-wave {
+        height: 40px;
+    }
+}
+@media screen and (min-width: 1201px) {
+    .contact-page .site-header {
+        flex-direction: row;
+        flex-wrap: nowrap;
+    }
+    .contact-page .site-brand {
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+    .contact-page .brand-tagline {
+        white-space: nowrap;
+    }
+    .contact-page #mainNav ul {
+        flex-wrap: nowrap;
+        gap: 5px;
+    }
+}
+
+/* MINI LATTE BACK-TO-TOP BUTTON */
+
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: transparent;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+
+/* Mini Latte image */
+
+.back-to-top img {
+    width: 65px;
+    height: auto;
+    filter: drop-shadow(
+        2px 4px 4px rgba(0, 0, 0, 0.25)
+    );
+}
+
+/* Back-to-Top text */
+
+.back-to-top span {
+    font-family: "Dancing Script", cursive;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #074141;
+    background-color: #B8E4E4;
+    border-radius: 10px;
+    padding: 3px 8px;
+}
+
+
+/* Hover animation */
+
+.back-to-top:hover {
+    transform: translateY(-8px) scale(1.1);
+}
+
+
+/* Keyboard accessibility */
+.back-to-top:focus-visible {
+    outline: 3px solid #168C8C;
+    outline-offset: 4px;
+    border-radius: 10px;
+}
+
+
+/* Hide until the visitor scrolls */
+.back-to-top[hidden] {
+    display: none;
+}
+
+/* Never display on contact page */
+.contact-page .back-to-top {
+    display: none;
+}
+
+/* Hide when printing */
+@media print {
+    .back-to-top {
+        display: none;
+    }
+}
+
+/* PORTFOLIO / OUTCOMES PAGE */
+.portfolio-page {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 30px;
+    color: #074141;
+    box-sizing: border-box;
+}
+
+
+/* Portfolio introduction */
+
+.portfolio-intro {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 40px;
+}
+
+.portfolio-intro h2 {
+    font-size: 2rem;
+    color: #074141;
+    margin: 0 0 10px;
+}
+
+.portfolio-intro .portfolio-tagline {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin: 10px 0 20px;
+}
+
+.portfolio-intro p {
+    line-height: 1.7;
+}
+
+
+/* Individual project cards */
+
+.project-card {
+    background-color: rgba(255, 255, 255, 0.94);
+    border-radius: 20px;
+    border-left: 6px solid #168C8C;
+    padding: 35px;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 18px
+        rgba(7, 65, 65, 0.15);
+}
+
+
+/* Project headings */
+
+.project-card .project-header {
+    display: block;
+    background: transparent;
+    box-shadow: none;
+    padding: 0 0 20px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #B8E4E4;
+}
+
+.project-category {
+    color: #147575;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.project-header h2 {
+    font-family: "Dancing Script", cursive;
+    font-size: 2.8rem;
+    color: #074141;
+    margin: 10px 0;
+}
+
+.project-subtitle {
+    font-size: 1.1rem;
+    font-style: italic;
+    margin: 5px 0;
+}
+
+
+/* Two-column project layout */
+
+.project-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 35px;
+    align-items: start;
+}
+
+/* Alternate the second project layout */
+
+.project-reverse .project-description {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.project-reverse .project-gallery {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+
+/* Project descriptions */
+
+.project-description h3 {
+    color: #074141;
+    font-size: 1.25rem;
+    margin: 20px 0 8px;
+}
+
+.project-description p {
+    color: #0D1C1C;
+    line-height: 1.7;
+    margin: 0 0 15px;
+}
+
+
+/* Technical skill labels */
+
+.project-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 15px 0 25px;
+    padding: 0;
+}
+
+.project-skills li {
+    list-style: none;
+    background-image: none;
+    background-color: #DDF1EE;
+    color: #074141;
+    border: 1px solid #B8E4E4;
+    border-radius: 20px;
+    padding: 7px 13px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.project-skills li::before {
+    content: none;
+}
+
+/* TECHNICAL COMPETENCIES TABLE Welcome Page */
+
+/* Table section container */
+
+.technical-blend {
+    background-color: mintcream;
+    color: #074141;
+    padding: 25px;
+    margin: 30px auto;
+    border-radius: 15px;
+    max-width: 1000px;
+    box-sizing: border-box;
+}
+
+/* Section heading */
+
+.technical-blend h2 {
+    
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+/* Section paragraphs */
+
+.technical-blend p {
+    text-align: center;
+}
+
+/* Table structure */
+
+.technical-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+/* Table cells and vertical alignment */
+
+.technical-table th,
+.technical-table td {
+    padding: 12px;
+    border: 1px solid #B8E4E4;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+/* Table header colors */
+
+.technical-table thead {
+    background-color: #074141;
+    color: white;
+}
+
+/* Center column headings */
+
+.technical-table thead th {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Alternating row colors */
+
+.technical-table tbody tr:nth-child(odd) {
+    background-color: white;
+}
+
+.technical-table tbody tr:nth-child(even) {
+    background-color: #DDF1EE;
+}
+
+/* Highlight rows when hovering */
+
+.technical-table tbody tr:hover {
+    background-color: #B8E4E4;
+}
+
+
+/* TECHNICAL TABLE - MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 768px) {
+
+    .technical-blend {
+        padding: 12px;
+    }
+
+    .technical-blend h2 {
+        font-size: 2rem;
+    }
+
+    .technical-table {
+        font-size: 0.85rem;
+    }
+
+    .technical-table th,
+    .technical-table td {
+        padding: 8px;
+    }
+}
+
+
+
+/* Screenshot gallery */
+
+.project-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.project-gallery figure {
+    margin: 0;
+}
+
+.project-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    border: 2px solid #B8E4E4;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px
+        rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.project-gallery a:hover img {
+    transform: scale(1.025);
+}
+
+.project-gallery figcaption {
+    font-size: 0.85rem;
+    font-style: italic;
+    text-align: center;
+    color: #39706E;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+
+/* Project links */
+
+.project-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: #074141;
+    color: #FFFFFF;
+
+    padding: 12px 22px;
+    border-radius: 12px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.project-button i {
+    font-size: 1.4rem;
+}
+
+.project-button:hover {
+    background-color: #146D6D;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+.project-button:focus-visible,
+.project-gallery a:focus-visible {
+    outline: 3px solid #168C8C;
+    outline-offset: 4px;
+}
+
+
+/* Portfolio closing section */
+
+.portfolio-closing {
+    text-align: center;
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 30px;
+}
+
+.portfolio-closing img {
+    width: 70px;
+    height: auto;
+}
+
+.portfolio-closing h2 {
+    font-family: "Dancing Script", cursive;
+    font-size: 2.5rem;
+    color: #074141;
+}
+
+.portfolio-closing p {
+    line-height: 1.7;
+}
+
+.portfolio-closing .project-button {
+    margin-top: 15px;
+}
+
+
+/* RESPONSIVE PORTFOLIO DESIGN */
+
+@media screen and (max-width: 768px) {
+
+    .portfolio-page {
+        padding: 15px;
+    }
+
+    .portfolio-intro h2 {
+        font-size: 2.8rem;
+    }
+
+    .portfolio-intro .portfolio-tagline {
+        font-size: 1.6rem;
+    }
+
+    .project-card {
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    .project-header h2 {
+        font-size: 2.2rem;
+    }
+
+    .project-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .project-reverse .project-description,
+    .project-reverse .project-gallery {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .project-button {
+        display: flex;
+        text-align: center;
+    }
+
+    .portfolio-closing {
+        padding: 15px;
+    }
+}
+/* Ordered Project Development List */
+
+.development-steps {
+    list-style-type: decimal;
+    list-style-image: none;
+    list-style-position: outside;
+    padding-left: 25px;
+    margin: 15px 0;
+    color: #074141;
+    line-height: 1.7;
+}
+
+.development-steps li {
+    margin-bottom: 5px;
+}
+
+.development-steps li::marker {
+    color: #147D78;
+    font-weight: bold;
+}
+
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-button,
+    .project-gallery img {
+        transition: none;
+    }
+    .project-button:hover,
+    .project-gallery a:hover img {
+        transform: none;
+    }
+}
+
+/* CONTACT PAGE - MOBILE HEADER CORRECTION */
+
+@media screen and (max-width: 768px) {
+
+    /* Stack the header elements vertically */
+
+    .contact-page .site-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px 15px;
+        gap: 8px;
+        box-sizing: border-box;
+    }
+
+
+    /* Stack branding and tagline */
+
+    .contact-page .site-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+    }
+
+
+    /* Firenz Digital title */
+
+    .contact-page .site-header h1 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: static;
+        float: none;
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.6rem, 6vw, 2rem);
+        color: #074141;
+        white-space: normal;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        gap: 8px;
+        line-height: 1.2;
+    }
+
+
+    /* Resize coffee logo */
+
+    .contact-page .site-header h1 img {
+        width: 40px;
+        height: auto;
+        position: static;
+        float: none;
+        margin: 0;
+        padding: 0;
+    }
+    /* Contact Form - Name Fields */
+
+    .name-fields { 
+        display: grid; 
+        grid-template-columns: repeat(2, minmax(0, 1fr)); 
+        gap: 15px;
+    }
+    .name-fields label {
+        display: block;
+    }
+    .name-fields input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    @media screen and (max-width: 480px) {
+        .name-fields {
+            grid-template-columns: 1fr;
+        }
+    }
+    /* Contact Form - Validation Styling */
+
+.contact-form input:user-valid,
+.contact-form textarea:user-valid {
+    border: 2px solid #27854A;
+}
+
+.contact-form input:user-invalid,
+.contact-form textarea:user-invalid {
+    border: 2px solid #B3261E;
+    background-color: #FFF2F2;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid #168C8C;
+    outline-offset: 2px;
+}
+    /* Correct tagline and vertical divider */
+
+    .contact-page .brand-tagline {
+        position: static;
+        float: none;
+        width: 100%;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: center;
+        font-size: 0.85rem;
+        line-height: 1.5;
+
+        /* Remove the vertical divider */
+        border-left: none;
+
+        /* Replace with a horizontal divider */
+        border-top: 1px solid #168C8C;
+        margin: 0;
+        padding: 8px 0 0;
+        box-sizing: border-box;
+    }
+    /* Navigation container */
+    .contact-page #mainNav {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        background-color: transparent;
+    }
+    /* Hamburger menu */
+
+    .contact-page #mainNav.js-enabled .menu-toggle {
+        display: block;
+        position: static;
+        float: none;
+        width: auto;
+        margin: 0 0 0 auto;
+        padding: 8px 15px;
+        background-color: #074141;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    /* Mobile Contact navigation RPR */
+
+    .contact-page #mainNav ul {
+        flex-direction: column;
+        align-items: stretch;
+
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        gap: 5px;
+    }
+    .contact-page #mainNav.js-enabled ul {
+        display: none;
+    }
+    .contact-page #mainNav.js-enabled ul.open {
+        display: flex;
+        padding-top: 10px;
+    }
+    .contact-page #mainNav a {
+        text-align: center;
+        padding: 10px;
+    }
+}
+/* Contact Page - Reduce Desktop Vertical Spacing */
+
+@media screen and (min-width: 1024px) {
+    .contact-page .contact-hero {
+        min-height: 65vh;
+        padding: 25px 3% 40px;
+    }
+    .contact-page .contact-footer {
+        padding: 10px 20px;
+    }
+}
+
+/* Contact Form - Layout Correction */
+
+.contact-page .contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* First and Last Name - Side by Side */
+
+.contact-page .name-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+/* Stack Labels Above Input Boxes */
+
+.contact-page .contact-form label {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    text-align: left;
+    float: none;
+}
+
+/* Input and Message Boxes */
+
+.contact-page .contact-form input,
+.contact-page .contact-form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    float: none;
+    margin: 0;
+    padding: 10px;
+}
+
+/* Message Box */
+
+.contact-page .contact-form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+/* Smaller Centered Send Message Button */
+
+.contact-page .contact-button {
+    display: block;
+    align-self: center;
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 8px 20px;
+    margin: 10px auto 5px;
+    font-size: 0.9rem;
+    border-radius: 15px;
+}
+
+/* Mobile Responsiveness */
+
+@media screen and (max-width: 480px) {
+
+    .contact-page .name-fields {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}
+
+/* Contact Form - Field Alignment and Spacing */
+
+.contact-page .contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+/* Group each label with its entry box */
+
+.contact-page .form-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/* Align all field labels */
+
+.contact-page .form-field label {
+    display: block;
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: bold;
+    line-height: 1.3;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    float: none;
+}
+
+/* Align all entry boxes */
+
+.contact-page .form-field input,
+.contact-page .form-field textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px 10px;
+    font: inherit;
+}
+
+/* Balance the first and last name columns */
+
+.contact-page .name-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 15px;
+}
+
+/* Compact message box */
+
+.contact-page .form-field textarea {
+    height: 90px;
+    resize: vertical;
+}
+
+/* Smaller centered submit button */
+
+.contact-page .contact-button {
+    align-self: center;
+    width: auto;
+    max-width: 100%;
+    padding: 8px 20px;
+    margin: 5px auto;
+    font-size: 0.9rem;
+}
+
+/* Mobile layout */
+
+@media screen and (max-width: 480px) {
+
+    .contact-page .name-fields {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+}
+/* Contact Form - Submitted Data Preview */
+
+.contact-page .contact-preview {
+    background-color: #DDF1EE;
+    color: #074141;
+    border: 1px solid #168C8C;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 5px 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.contact-page .contact-preview[hidden] {
+    display: none;
+}
+
+.contact-page #formStatus {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #074141;
+    text-align: center;
+    margin: 5px 0;
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--Jennifer Firenz 2026,12,10 file = contact-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Firenz Digital &verbar; Connect</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap">
+
+    <script src="script.js" defer></script>
+    <style>
+    .contact-intro h2 { letter-spacing: 1px; text-shadow: 1px 1px 2px #B8E4E4;}
+</style>
+</head>
+<body class="contact-page">
+    <header class="site-header no-print">
+        <div class="site-brand">
+        <h1><img src="Graphics/HeartfeltJF_LatteArt.png" alt="Java with Jennifer logo"> Firenz Digital</h1>
+        <p class="brand-tagline"> Clinical Experience. Technical Innovation. </p>
+        </div>
+    <nav id="mainNav" aria-label="Main navigation">
+        <button type="button"
+                id="menuToggle"
+                class="menu-toggle"
+                aria-expanded="false"
+                aria-controls="navLinks">
+            &#9776; Menu
+        </button>
+        <ul id="navLinks">
+            <li><a href="index.html">Welcome</a></li>
+            <li><a href="about.html">Journey</a></li>
+            <li><a href="resume.html">Résumé</a></li>
+            <li><a href="portfolio.html">Outcomes</a></li>
+            <li><a href="contact.html" class="current" aria-current="page"> Connect </a></li>
+        </ul>
+    </nav>
+    </header>
+        <main class="contact-hero">
+            <section class="contact-intro">
+                <h2>Let&apos;s Connect</h2>
+                    <svg class="heading-swoosh"
+                        viewBox="0 0 400 35"
+                        aria-hidden="true">
+                        <path d="M5 30 Q200 -10 395 18
+                                Q200 0 5 34 Z"
+                            fill="#074141"/>
+                    </svg>
+                <p>
+                    I&apos;d love to hear from you &mdash; whether it&apos;s
+                    about a career opportunity, collaboration
+                    or shared interests in healthcare
+                    and technology.
+                </p>
+                <address class="contact-details">
+                    <p><a href="mailto:firenzj8@gmail.com"> <i class="fa-solid fa-envelope" aria-hidden="true"></i> Email Me </a></p>
+                    <p><a href="tel:+16122320882"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call&verbar;Text Me </a></p>
+                    <p><a href="https://github.com/firecr38z" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> View My GitHub </a></p>
+                    <p><a href="resume.html"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> View My Résumé</a></p>
+                </address>
+            </section>
+   <!-- Interactive Contact Form -->
+            <form id="contactForm" class="contact-form">
+            <section class="contact-card">
+                <h2>Send a Message</h2>
+                    <div class="name-fields">
+                        <div class="form-field">
+                            <label for="firstName">First Name *</label>
+                            <input type="text"
+                                id="firstName"
+                                name="firstName"
+                                autocomplete="given-name"
+                                required>
+                        </div>
+                        <div class="form-field">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text"
+                                id="lastName"
+                                name="lastName"
+                                autocomplete="family-name"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="contactEmail">Email *</label>
+                        <input type="email"
+                            id="contactEmail"
+                            name="email"
+                            autocomplete="email"
+                            required>
+                    </div>
+                    <div class="form-field">
+                        <label for="contactMessage">Message *</label>
+                        <textarea id="contactMessage"
+                                name="message"
+                                rows="4"
+                                required></textarea>
+                    </div>
+                    <p class="form-note">* Required fields</p>
+                    <button type="submit" id="sendMessage" class="contact-button"> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message
+                    </button>
+                    <p id="formStatus" role="status"></p>
+                        <div id="contactPreview"
+                            class="contact-preview"
+                            hidden>
+                        </div>
+                        <p class="form-note">
+                            Opens your email application and saves
+                            a local JSON copy of your message.
+                        </p>
+            </section>
+            </form>
+        </main>
+        <footer class="contact-footer">
+            <svg class="footer-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"> <path d="M0,70 C350,-70 750,150 1440,20 L1440,100 L0,100 Z" fill="#074141" stroke="#65D6C1" stroke-width="8"/></svg>
+            <div class="footer-content"><img src="Graphics/JF_LatteMini.png" alt="">
+                <p>
+                    Experience. Care. Innovation. &mdash;
+                    Let&apos;s brew what's next together.
+                </p>
+            </div>
+                    <small>
+                        &copy; <span id="copyrightYear">2026</span>
+                        Jennifer Firenz &verbar; Firenz Digital
+                    </small>
+        </footer>
+</body>
+</html>
